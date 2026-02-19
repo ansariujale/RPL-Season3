@@ -231,31 +231,31 @@
             <p>2026 Auctions</p>
         </header>
 
-        <form>
+        <form class="player-registration" id="player-registration-form">
             <div class="photo-upload">
-                <input type="file" id="profileImage" accept="image/*" hidden>
+                <input type="file" id="profileImage" name="profile" accept="image/*" hidden>
                 <label for="profileImage" id ="profile-image-label" class="circle-inner">Upload</label>
                 <span id="fileName">Profile Image</span>
             </div>
 
             <div class="input-container">
                 <label>Full Name</label>
-                <input type="text" placeholder="Ex: Sachin Tendulkar" required>
+                <input type="text" name= "name" placeholder="Ex: Sachin Tendulkar" required>
             </div>
 
             <div class="role-selector">
                 <label class="section-label">Player Types</label>
                 <div class="radio-group">
                     <label class="role-btn">
-                        <input type="radio" name="role" value="batsman" checked>
+                        <input type="radio" name="player-type" value="batsman" checked>
                         <span class="circle">Batsmen</span>
                     </label>
                     <label class="role-btn">
-                        <input type="radio" name="role" value="bowler">
+                        <input type="radio" name="player-type" value="bowler">
                         <span class="circle">Bowler</span>
                     </label>
                     <label class="role-btn">
-                        <input type="radio" name="role" value="allrounder">
+                        <input type="radio" name="player-type" value="allrounder">
                         <span class="circle">All-Rounder</span>
                     </label>
                 </div>
@@ -264,20 +264,20 @@
             <div class="grid">
                 <div class="input-container">
                     <label>Age</label>
-                    <input type="number" placeholder="24">
+                    <input type="number" name="age" placeholder="24">
                 </div>
                 <div class="input-container">
                     <label>Base Price ($)</label>
-                    <input type="text" placeholder="50,000">
+                    <input type="text" name="base-price" placeholder="1,000">
                 </div>
             </div>
 
             <div class="input-container">
                 <label>Recent Team / Franchise</label>
-                <input type="text" placeholder="e.g. RG 11 Fighters">
+                <input type="text" name="previous-team" placeholder="e.g. RG 11 Fighters">
             </div>
 
-            <button type="submit" class="submit-btn">SUBMIT TO AUCTION</button>
+            <button type="submit" class="submit-btn">Register</button>
         </form>
     </div>
 </div>
@@ -304,6 +304,19 @@
             filereader.readAsDataURL(file)
         }
     });
+
+    function getFormData(e){
+        e.preventDefault();
+        const form = document.getElementById('player-registration-form')
+        const formdata = new FormData(form)
+        const jsondata= Object.fromEntries(formdata.entries())
+        return jsondata
+    }
+
+    document.getElementById('player-registration-form').addEventListener('submit', function(event){
+        const jsondata = getFormData(event);
+
+    })
 </script>
 
 </body>
