@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPL Season 3 | The Grand Auction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+        --primary: #d4af37; /* Gold */
+        --bg: #050505;
+        --glass: rgba(255, 255, 255, 0.03);
+        --text-dim: #a1a1aa;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .glass-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo { font-weight: 900; font-size: 24px; letter-spacing: 2px; }
+        .logo span { color: var(--primary); }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .cta-nav {
+            background: var(--primary);
+            color: black !important;
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+        }
+
+        .badge {
+            background: var(--glass);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 8vw, 90px);
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 25px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #a1a1a1, var(--primary));
+            /* -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; */
+        }
+
+        p {
+            max-width: 600px;
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+
+        /* Buttons */
+        .hero-btns { 
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            gap: 20px; 
+            
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 18px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary { background: white; color: black; }
+        .btn-secondary { border: 1px solid rgba(255,255,255,0.2); color: white; }
+
+        .btn-primary:hover { background: var(--primary); transform: translateY(-5px); }
+
+        /* Stats Bar */
+        .auction-stats {
+            display: flex;
+            gap: 60px;
+            margin-top: 80px;
+        }
+
+        .stat-box { display: flex; flex-direction: column; }
+        .stat-value { font-size: 32px; font-weight: 700; color: var(--primary); }
+        .stat-label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Ticker Animation */
+        .ticker {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--primary);
+            color: black;
+            padding: 10px 0;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .ticker-wrap {
+            display: flex;
+            white-space: nowrap;
+            animation: tickerMove 30s linear infinite;
+        }
+
+        .ticker-item { padding: 0 40px; }
+
+        @keyframes tickerMove {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .top-spacer { height: 90px; }
+        
+        .content {
+            padding: 80px 10%;
+        }
+        .content h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .content p {
+            max-width: 900px;
+            color: var(--text-dim);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .feature {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .feature h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 900px) { .features { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo">RPL <span>S3</span></div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="teams">Teams</a>
+            <a href="players">Players</a>
+            <a href="playerregistration" class="cta-nav">Register Now</a>
+        </div>
+    </nav>
+    <div class="top-spacer"></div>
+
+    <main class="hero">
+        <div class="hero-content">
+            <div class="badge">Official Auction Portal</div>
+            <h1>LEGENDS ARE <br><span class="gradient-text">BORN HERE.</span></h1>
+            <p>Welcome to the Ramgad Premiere League Season 3.</p>
+            
+            <div class="hero-btns">
+                <a href="auctionregistration" class="btn-primary">Enter the Auction</a>
+                <a href="rules" class="btn-secondary">View Rules</a>
+            </div>
+        </div>
+
+        <div class="auction-stats">
+            <div class="stat-box">
+                <span class="stat-value">6</span>
+                <span class="stat-label">Franchises</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value">20 August</span>
+                <span class="stat-label">Auction Date</span>
+            </div>
+        </div>
+    </main>
+
+    <section class="content">
+        <h2>About the Auction</h2>
+        <p>
+            Explore teams, discover players, and track stats for the Ramgad Premiere League Season 3.
+            Scroll to view more sections. Use the navigation to visit Teams and Players pages,
+            or register to participate.
+        </p>
+        <div class="features">
+            <div class="feature">
+                <h3>Teams</h3>
+                <p>View all registered franchises and their identities.</p>
+            </div>
+            <div class="feature">
+                <h3>Players</h3>
+                <p>Browse auction participants and filter by type.</p>
+            </div>
+            <div class="feature">
+                <h3>Rules</h3>
+                <p>Read the official auction rules and guidelines.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ticker">
+        <div class="ticker-wrap">
+            <div class="ticker-item">REGISTERED PLAYERS: 450+</div>
+            <div class="ticker-item">TOP BASE PRICE: $100K</div>
+            <div class="ticker-item">LATEST SIGNING: A. SHARMA (TITANS)</div>
+            <div class="ticker-item">REMAINING SLOTS: 42</div>
+        </div>
+    </section>
+
+</body>
+
+<script>
+</script>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPL S3 | Player Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --bg: #050505;
+            --glass: rgba(255,255,255,0.04);
+            --border: rgba(255,255,255,0.08);
+            --dim: #a1a1aa;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg); color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 30px 20px; }
+        .card { width: 100%; max-width: 680px; background: var(--glass); border: 1px solid var(--border); border-radius: 24px; padding: 28px; }
+        .top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .avatar { width: 90px; height: 90px; border-radius: 50%; background: #111; border: 1px solid var(--border); overflow: hidden; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        h1 { font-size: 28px; font-weight: 900; }
+        .label { color: var(--primary); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+        .item { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+        .value { font-size: 18px; font-weight: 800; }
+        .back { display: inline-block; margin-top: 20px; background: var(--primary); color: #000; padding: 10px 16px; border-radius: 12px; font-weight: 800; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="top">
+            <div class="avatar"><img id="img" alt=""></div>
+            <div>
+                <div class="label">Player Profile</div>
+                <h1 id="name">Player</h1>
+                <div style="color: var(--dim)" id="type">Type</div>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="item">
+                <div style="color: var(--dim)">Age</div>
+                <div class="value" id="age">—</div>
+            </div>
+            <div class="item">
+                <div style="color: var(--dim)">Base Price ($)</div>
+                <div class="value" id="price">—</div>
+            </div>
+        </div>
+
+        <a class="back" href="players.html">Back to Players</a>
+    </div>
+
+    <script>
+        const p = new URLSearchParams(location.search);
+        const name = p.get('name') || 'Unknown';
+        const age = p.get('age') || '';
+        const type = p.get('type') || '';
+        const price = p.get('price') || '';
+        const img = p.get('img') || '';
+        document.getElementById('name').textContent = name;
+        document.getElementById('age').textContent = age;
+        document.getElementById('type').textContent = type;
+        document.getElementById('price').textContent = price;
+        const imgEl = document.getElementById('img');
+        if (img) { imgEl.src = img; } else { imgEl.style.background = '#222'; }
+    </script>
+</body>
+</html>

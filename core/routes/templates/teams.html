@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPL S3 | Teams</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --bg: #050505;
+            --glass: rgba(255,255,255,0.04);
+            --border: rgba(255,255,255,0.08);
+            --dim: #a1a1aa;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg); color: #fff; }
+        .nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 8%; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(5,5,5,0.8); backdrop-filter: blur(12px); }
+        .logo { font-weight: 900; font-size: 22px; }
+        .logo span { color: var(--primary); }
+        .nav a { color: #fff; text-decoration: none; margin-left: 24px; font-weight: 600; }
+        .nav .cta { background: var(--primary); color: #000; padding: 8px 16px; border-radius: 10px; }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 8%; }
+        .header { margin-bottom: 20px; }
+        .badge { color: var(--primary); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+        h1 { font-size: 32px; font-weight: 900; }
+        .tools { display: flex; gap: 10px; margin: 18px 0 24px; }
+        .search { flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: #fff; }
+        .sort { width: 220px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: #fff; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .card { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 16px; cursor: pointer; }
+        .logo-box { width: 56px; height: 56px; border-radius: 12px; background: #111; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+        .team-name { font-weight: 700; }
+        .meta { color: var(--dim); font-size: 13px; margin-top: 4px; }
+        .actions { margin-top: 26px; display: flex; justify-content: flex-end; }
+        .register { background: var(--primary); color: #000; padding: 12px 18px; border-radius: 12px; font-weight: 800; text-decoration: none; }
+        /* Modal */
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 1000; }
+        .modal { width: 100%; max-width: 620px; background: #0f0f11; border: 1px solid var(--border); border-radius: 20px; padding: 22px; color: #fff; box-shadow: 0 30px 80px rgba(0,0,0,0.7); }
+        .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .close { background: transparent; color: #fff; border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+        .go { background: var(--primary); color: #000; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+        .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+        .box { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+        .label { color: var(--primary); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+        .value { font-weight: 800; font-size: 18px; margin-top: 4px; }
+        @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo">RPL <span>S3</span></div>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="teams.html">Teams</a>
+            <a href="players.html">Players</a>
+            <a href="playerregistration.html" class="cta">Register Player</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <div class="badge">Registered Franchises</div>
+            <h1>Teams</h1>
+            <p style="color: var(--dim)">All registered teams participating in the auction.</p>
+        </div>
+
+        <div class="tools">
+            <input id="teamSearch" class="search" type="text" placeholder="Search teams...">
+            <select id="teamSort" class="sort">
+                <option value="name-az">Sort: Name A–Z</option>
+                <option value="purse-desc">Sort: Purse (High → Low)</option>
+                <option value="slots-desc">Sort: Slots (High → Low)</option>
+            </select>
+        </div>
+
+        <div class="grid">
+            <div class="card" data-name="Titans" data-purse="2500" data-slots="10">
+                <div class="logo-box">T</div>
+                <div>
+                    <div class="team-name">Titans</div>
+                    <div class="meta">Purse $2.5M • Slots 10</div>
+                </div>
+            </div>
+            <div class="card" data-name="Warriors" data-purse="1800" data-slots="8">
+                <div class="logo-box">W</div>
+                <div>
+                    <div class="team-name">Warriors</div>
+                    <div class="meta">Purse $1.8M • Slots 8</div>
+                </div>
+            </div>
+            <div class="card" data-name="Rangers" data-purse="2200" data-slots="6">
+                <div class="logo-box">R</div>
+                <div>
+                    <div class="team-name">Rangers</div>
+                    <div class="meta">Purse $2.2M • Slots 6</div>
+                </div>
+            </div>
+            <div class="card" data-name="Falcons" data-purse="1500" data-slots="12">
+                <div class="logo-box">F</div>
+                <div>
+                    <div class="team-name">Falcons</div>
+                    <div class="meta">Purse $1.5M • Slots 12</div>
+                </div>
+            </div>
+            <div class="card" data-name="Lions" data-purse="3000" data-slots="5">
+                <div class="logo-box">L</div>
+                <div>
+                    <div class="team-name">Lions</div>
+                    <div class="meta">Purse $3.0M • Slots 5</div>
+                </div>
+            </div>
+            <div class="card" data-name="Strikers" data-purse="900" data-slots="15">
+                <div class="logo-box">S</div>
+                <div>
+                    <div class="team-name">Strikers</div>
+                    <div class="meta">Purse $0.9M • Slots 15</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a class="register" href="teamregistration.html">Register Team</a>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay">
+        <div class="modal">
+            <div class="modal-top">
+                <h2 id="modalName">Team</h2>
+                <button id="modalClose" class="close">Close</button>
+            </div>
+            <div class="modal-grid">
+                <div class="box">
+                    <div class="label">Purse Remaining</div>
+                    <div id="modalPurse" class="value">—</div>
+                </div>
+                <div class="box">
+                    <div class="label">Slots Left</div>
+                    <div id="modalSlots" class="value">—</div>
+                </div>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:10px; justify-content:flex-end;">
+                <button id="modalGo" class="go">View Details</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const grid = document.querySelector('.grid');
+        const cards = Array.from(grid.querySelectorAll('.card'));
+        const search = document.getElementById('teamSearch');
+        const sortSel = document.getElementById('teamSort');
+        const overlay = document.getElementById('overlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalName = document.getElementById('modalName');
+        const modalPurse = document.getElementById('modalPurse');
+        const modalSlots = document.getElementById('modalSlots');
+        const modalGo = document.getElementById('modalGo');
+        let currentTeam = null;
+
+        function renderSorted(sorted) {
+            sorted.forEach(c => grid.appendChild(c));
+        }
+
+        function applyFilterAndSort() {
+            const q = (search.value || '').toLowerCase();
+            const sort = sortSel.value;
+            const filtered = cards.filter(c => {
+                const name = (c.dataset.name || '').toLowerCase();
+                return name.includes(q);
+            });
+            filtered.sort((a, b) => {
+                if (sort === 'name-az') {
+                    return a.dataset.name.localeCompare(b.dataset.name);
+                } else if (sort === 'purse-desc') {
+                    return Number(b.dataset.purse) - Number(a.dataset.purse);
+                } else if (sort === 'slots-desc') {
+                    return Number(b.dataset.slots) - Number(a.dataset.slots);
+                }
+                return 0;
+            });
+            cards.forEach(c => c.style.display = 'none');
+            filtered.forEach(c => c.style.display = 'flex');
+            renderSorted(filtered);
+        }
+
+        search.addEventListener('input', applyFilterAndSort);
+        sortSel.addEventListener('change', applyFilterAndSort);
+        applyFilterAndSort();
+
+        cards.forEach(c => {
+            c.addEventListener('click', () => {
+                currentTeam = {
+                    name: c.dataset.name,
+                    purse: c.dataset.purse,
+                    slots: c.dataset.slots
+                };
+                modalName.textContent = c.dataset.name;
+                const purseM = Number(c.dataset.purse) / 1000;
+                modalPurse.textContent = `$${purseM.toFixed(1)}M`;
+                modalSlots.textContent = c.dataset.slots;
+                overlay.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        function closeOverlay() {
+            overlay.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        modalClose.addEventListener('click', closeOverlay);
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeOverlay();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeOverlay();
+        });
+        modalGo.addEventListener('click', () => {
+            if (!currentTeam) return;
+            const q = new URLSearchParams(currentTeam).toString();
+            location.href = `team.html?${q}`;
+        });
+    </script>
+</body>
+</html>

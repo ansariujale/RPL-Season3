@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Cricket Auction | Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070708;
+            --card-bg: #111114;
+            --border: rgba(255,255,255,0.08);
+            --accent: #d4af37; /* Gold accent */
+            --title: #cb0000;
+            --text-main: #ffffff;
+            --text-dim: #71717a;
+            --input-border: #27272a;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0px;
+        }
+
+        .registration-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 580px;
+            padding: 40px;
+            border-radius: 32px;
+            border: 1px solid var(--input-border);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            height: auto;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .back { text-decoration: none; border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 12px; transition: 0.3s; }
+        .back:hover { border-color: var(--accent); color: var(--accent); }
+
+        .logo {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--title);
+            margin-bottom: 10px;
+        }
+
+        h1 { font-weight: 600; font-size: 24px; letter-spacing: -0.5px; }
+        header p { color: var(--text-dim); font-size: 14px; margin-top: 5px; }
+
+        /* Photo Upload Circle */
+        .photo-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .circle-inner {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 1px dashed var(--accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent);
+            background: #000000;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .circle-inner:hover {
+            border-color: var(--accent);
+            background: #f3e69d;
+            transform: scale(1.1)
+        }
+
+        .photo-upload span { font-size: 15px; color: var(--text-dim); }
+        
+        #profile-image-label {
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        [type="file"] {
+            height: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        /* Inputs */
+        .input-container {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--input-border);
+            padding: 10px 0;
+            color: rgb(136, 132, 132);
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-bottom-color: var(--accent);
+        }
+
+
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* Circular Role Selection */
+        .section-label { margin-bottom: 15px; }
+
+        .radio-group {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+      
+        .role-btn input { display: none; }
+
+        .role-btn .circle {
+            width: 70px;
+            height: 70px;
+            padding: 10px;
+            border: 1px solid var(--input-border);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: #000;
+            background: #777474;
+        }
+
+        .role-btn .circle:hover {
+            border-color: var(--accent);
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            transform: scale(1.1);
+        }
+
+
+        .role-btn input:checked + .circle {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            border: none;
+            background: white;
+            color: black;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+    
+
+        @media(max-width: 600px){
+            .registration-card {
+                border: none;
+                background-color: #000;
+                max-height: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="registration-card">
+        <a href="/" class="back">Back</a>
+        <header>
+            <div class="logo">RPL Season 3</div>
+            <h1>Player Registration</h1>
+            <p>2026 Auctions</p>
+        </header>
+
+        <form>
+            <div class="photo-upload">
+                <input type="file" id="profileImage" accept="image/*" hidden>
+                <label for="profileImage" id ="profile-image-label" class="circle-inner">Upload</label>
+                <span id="fileName">Profile Image</span>
+            </div>
+
+            <div class="input-container">
+                <label>Full Name</label>
+                <input type="text" placeholder="Ex: Sachin Tendulkar" required>
+            </div>
+
+            <div class="role-selector">
+                <label class="section-label">Player Types</label>
+                <div class="radio-group">
+                    <label class="role-btn">
+                        <input type="radio" name="role" value="batsman" checked>
+                        <span class="circle">Batsmen</span>
+                    </label>
+                    <label class="role-btn">
+                        <input type="radio" name="role" value="bowler">
+                        <span class="circle">Bowler</span>
+                    </label>
+                    <label class="role-btn">
+                        <input type="radio" name="role" value="allrounder">
+                        <span class="circle">All-Rounder</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="input-container">
+                    <label>Age</label>
+                    <input type="number" placeholder="24">
+                </div>
+                <div class="input-container">
+                    <label>Base Price ($)</label>
+                    <input type="text" placeholder="50,000">
+                </div>
+            </div>
+
+            <div class="input-container">
+                <label>Recent Team / Franchise</label>
+                <input type="text" placeholder="e.g. RG 11 Fighters">
+            </div>
+
+            <button type="submit" class="submit-btn">SUBMIT TO AUCTION</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const input = document.getElementById('profileImage');
+    const fileName = document.getElementById('fileName');
+    const imagePreview = document.getElementById('image-preview')
+    if (input && fileName) {
+        input.addEventListener('change', () => {
+            fileName.textContent = input.files[0] ? input.files[0].name : 'Profile Image';
+        });
+    }
+
+    input.addEventListener("change", function(e){
+        const file = e.target.files[0];
+        if (file && file.type.startsWith("image/")){
+            const filereader= new FileReader();
+            filereader.onload = function (e) {
+                document.getElementById('profile-image-label').style.backgroundImage= `url(${e.target.result})`;
+                document.getElementById('profile-image-label').textContent='';
+                // imagePreview.innerHTML= `<img src="${e.target.result}" alt="preview"/>`
+            };
+            filereader.readAsDataURL(file)
+        }
+    });
+</script>
+
+</body>
+</html>

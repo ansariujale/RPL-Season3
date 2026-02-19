@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPL S3 | Team Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary:#d4af37; --bg:#050505; --glass:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.08); --dim:#a1a1aa; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Outfit',sans-serif; }
+        body { background:var(--bg); color:#fff; }
+        .nav { display:flex; justify-content:space-between; align-items:center; padding:18px 8%; border-bottom:1px solid var(--border); position:sticky; top:0; background:rgba(5,5,5,0.8); backdrop-filter:blur(12px); }
+        .logo { font-weight:900; font-size:22px; }
+        .logo span { color:var(--primary); }
+        .nav a { color:#fff; text-decoration:none; margin-left:24px; font-weight:600; }
+        .container { max-width:1100px; margin:40px auto; padding:0 8%; }
+        .header { display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+        .badge { color:var(--primary); font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+        .team-logo { width:72px; height:72px; border-radius:16px; background:#111; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-weight:900; }
+        h1 { font-size:32px; font-weight:900; }
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        .card { background:var(--glass); border:1px solid var(--border); border-radius:16px; padding:18px; }
+        .label { color:var(--primary); font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+        .value { font-size:20px; font-weight:800; margin-top:6px; }
+        .list { display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+        .row { display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:12px; padding:12px; }
+        .back { display:inline-block; margin-top:26px; background:var(--primary); color:#000; padding:12px 18px; border-radius:12px; font-weight:800; text-decoration:none; }
+        @media (max-width:900px){ .grid{ grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo">RPL <span>S3</span></div>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="teams.html">Teams</a>
+            <a href="players.html">Players</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <div id="teamLogo" class="team-logo">T</div>
+            <div>
+                <div class="badge">Franchise Overview</div>
+                <h1 id="teamName">Team</h1>
+                <div style="color:var(--dim)">Official details and roster</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="label">Purse Remaining</div>
+                <div id="teamPurse" class="value">—</div>
+            </div>
+            <div class="card">
+                <div class="label">Slots Left</div>
+                <div id="teamSlots" class="value">—</div>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top:18px;">
+            <div class="card">
+                <div class="label">Roster</div>
+                <div class="list" id="roster">
+                    <div class="row"><span>Arjun Mehta</span><span style="color:var(--dim)">Batsman</span></div>
+                    <div class="row"><span>Ravi Kumar</span><span style="color:var(--dim)">Bowler</span></div>
+                    <div class="row"><span>Vikram Singh</span><span style="color:var(--dim)">All Rounder</span></div>
+                    <div class="row"><span>Ashish Patel</span><span style="color:var(--dim)">Bowler</span></div>
+                    <div class="row"><span>Dev Sharma</span><span style="color:var(--dim)">Batsman</span></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="label">Staff</div>
+                <div class="list" id="staff">
+                    <div class="row"><span>Head Coach</span><span style="color:var(--dim)">Rahul Desai</span></div>
+                    <div class="row"><span>Assistant Coach</span><span style="color:var(--dim)">Sunil Verma</span></div>
+                    <div class="row"><span>Analyst</span><span style="color:var(--dim)">Priya Nair</span></div>
+                    <div class="row"><span>Physio</span><span style="color:var(--dim)">Amit Gupta</span></div>
+                </div>
+            </div>
+        </div>
+
+        <a class="back" href="teams.html">Back to Teams</a>
+    </div>
+
+    <script>
+        const p = new URLSearchParams(location.search);
+        const name = p.get('name') || 'Team';
+        const purse = p.get('purse') || '';
+        const slots = p.get('slots') || '';
+        document.getElementById('teamName').textContent = name;
+        const logo = document.getElementById('teamLogo');
+        logo.textContent = name.charAt(0).toUpperCase();
+        document.getElementById('teamPurse').textContent = purse ? `$${(Number(purse)/1000).toFixed(1)}M` : '—';
+        document.getElementById('teamSlots').textContent = slots || '—';
+    </script>
+</body>
+</html>

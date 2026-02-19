@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franchise Registration | RPL S3</title>
+    <link rel="stylesheet" href="team-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+    --bg-dark: #070708;
+    --card-bg: #;
+    --accent-gold: #d4af37;
+    --text-silver: #e4e4e7;
+    --border-soft: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-silver);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.franchise-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    width: 100%;
+    max-width: 550px;
+    padding: 60px 50px;
+    border-radius: 40px;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+}
+
+.back-button {
+    width: 15%;
+    padding: 10px;
+    border-radius: 15px;
+    border: none;
+    background: #000;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: var(--accent-gold);
+    color: #000;
+}
+
+.team-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.badge {
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 10px;
+    letter-spacing: -1px;
+}
+
+.section-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #71717a;
+    margin-bottom: 12px;
+}
+
+/* Upload Box Style */
+.upload-box {
+    width: 100%;
+    height: 140px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed var(--border-soft);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 30px;
+}
+
+.upload-box:hover {
+    border-color: var(--accent-gold);
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.upload-content { text-align: center; }
+.upload-content .icon { font-size: 24px; color: var(--accent-gold); margin-bottom: 5px; }
+.upload-content p { font-size: 14px; font-weight: 600; }
+.upload-content span { font-size: 11px; color: #52525b; }
+
+/* Grid for Form Fields */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.input-block { margin-bottom: 20px; }
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #71717a;
+}
+
+input[type="text"], input[type="number"] {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 12px 15px;
+    color: white;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+}
+
+.terms-check {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #71717a;
+}
+
+.register-team-btn {
+    width: 100%;
+    margin-top: 35px;
+    padding: 18px;
+    border-radius: 15px;
+    border: none;
+    background: var(--accent-gold);
+    color: #000;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.register-team-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+    background: #e5c052;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .franchise-card { padding: 40px 20px; }
+}
+    </style>
+
+</head>
+
+<body>
+
+<div class="team-wrapper">
+    <div class="franchise-card">
+        <a href="index.html"><button type="button" class="back-button">Back</button></a>
+        <header class="team-header">
+            <span class="badge">Franchise Portal</span>
+            <h1>Register Your Team</h1>
+            <p>Welcome to the Rawal Premier League Ecosystem</p>
+        </header>
+
+        <form action="#" class="registration-form">
+            <div class="logo-upload-section">
+                <label class="section-label">Official Franchise Identity</label>
+                <div class="upload-box" id="logoBox">
+                    <input type="file" id="teamLogo" hidden accept="image/*">
+                    <div class="upload-content">
+                        <div class="icon">⭱</div>
+                        <p>Upload Team Logo</p>
+                        <span>PNG, SVG preferred (Max 2MB)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-block">
+                    <label for="team-name">Team Name</label>
+                    <input type="text" id="team-name" placeholder="Ex: Titans" required>
+                </div>
+
+                <div class="input-block">
+                    <label for="owner-name">Owner / CEO</label>
+                    <input type="text" id="owner-name" placeholder="Ex: Narendra Modi" required>
+                </div>
+
+            </div>
+
+            <div class="terms-check">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">I agree to the RPL Franchise Ethics & Fair Play Code.</label>
+            </div>
+
+            <button type="submit" class="register-team-btn">ESTABLISH FRANCHISE</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
